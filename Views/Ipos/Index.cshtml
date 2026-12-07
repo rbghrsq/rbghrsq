@@ -1,0 +1,47 @@
+﻿@model IEnumerable<IpoFormPrinting.Models.Ipo>
+
+@{
+    ViewData["Title"] = "IPO Master";
+}
+
+<h2>IPO Master</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add New IPO</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.IpoNam)</th>
+            <th>@Html.DisplayNameFor(model => model.ScriptCode)</th>
+            <th>@Html.DisplayNameFor(model => model.MinQty)</th>
+            <th>@Html.DisplayNameFor(model => model.BidPrice)</th>
+            <th>@Html.DisplayNameFor(model => model.BidAmt)</th>
+            <th>@Html.DisplayNameFor(model => model.MaxLot)</th>
+            <th>@Html.DisplayNameFor(model => model.BidStDate)</th>
+            <th>@Html.DisplayNameFor(model => model.BidEndDate)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.IpoNam</td>
+                <td>@item.ScriptCode</td>
+                <td>@item.MinQty</td>
+                <td>@item.BidPrice?.ToString("N2")</td>
+                <td>@item.BidAmt?.ToString("N2")</td>
+                <td>@item.MaxLot</td>
+                <td>@item.BidStDate?.ToString("dd-MM-yyyy")</td>
+                <td>@item.BidEndDate?.ToString("dd-MM-yyyy")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">View</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

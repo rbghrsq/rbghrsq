@@ -1,0 +1,79 @@
+﻿@model IpoFormPrinting.Models.Ipo
+
+@{
+    ViewData["Title"] = "Add IPO";
+}
+
+<h2>Add IPO</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="IpoNam" class="form-label"></label>
+                <input asp-for="IpoNam" class="form-control" />
+                <span asp-validation-for="IpoNam" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ScriptCode" class="form-label"></label>
+                <input asp-for="ScriptCode" class="form-control" />
+                <span asp-validation-for="ScriptCode" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="MinQty" class="form-label"></label>
+                <input asp-for="MinQty" class="form-control" type="number" step="any" id="MinQty" />
+                <span asp-validation-for="MinQty" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="BidPrice" class="form-label"></label>
+                <input asp-for="BidPrice" class="form-control" type="number" step="0.01" id="BidPrice" />
+                <span asp-validation-for="BidPrice" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="BidAmt" class="form-label"></label>
+                <input asp-for="BidAmt" class="form-control" type="number" step="0.01" id="BidAmt" />
+                <span asp-validation-for="BidAmt" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="MaxLot" class="form-label"></label>
+                <input asp-for="MaxLot" class="form-control" type="number" step="any" />
+                <span asp-validation-for="MaxLot" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="BidStDate" class="form-label"></label>
+                <input asp-for="BidStDate" class="form-control" type="date" />
+                <span asp-validation-for="BidStDate" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="BidEndDate" class="form-label"></label>
+                <input asp-for="BidEndDate" class="form-control" type="date" />
+                <span asp-validation-for="BidEndDate" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-success">Save</button>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        const qtyInput = document.getElementById('MinQty');
+        const priceInput = document.getElementById('BidPrice');
+        const amtInput = document.getElementById('BidAmt');
+
+        function calculateBidAmt() {
+            const qty = parseFloat(qtyInput.value) || 0;
+            const price = parseFloat(priceInput.value) || 0;
+            if (qty > 0 && price > 0) {
+                amtInput.value = (qty * price).toFixed(2);
+            }
+        }
+        qtyInput.addEventListener('input', calculateBidAmt);
+        priceInput.addEventListener('input', calculateBidAmt);
+    </script>
+}

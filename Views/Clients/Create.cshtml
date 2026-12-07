@@ -1,0 +1,260 @@
+﻿@model IpoFormPrinting.Models.Client
+
+@{
+    ViewData["Title"] = "Add New Client";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">New Client Entry</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- Group & Identification -->
+                <h5 class="text-secondary border-bottom pb-1 mb-3">1. Basic &amp; Group Details</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3">
+                        <label asp-for="MstCod" class="form-label"></label>
+                        <input asp-for="MstCod" type="number" class="form-control" />
+                        <span asp-validation-for="MstCod" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="MainGrp" class="form-label">MAIN GROUP</label>
+                        <select asp-for="MainGrp" asp-items="@(ViewData["MainGrpList"] as SelectList)" class="form-select main-grp-searchable">
+                            <option value="">-- SELECT --</option>
+                        </select>
+                        <span asp-validation-for="MainGrp" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="SubGrp" class="form-label">Sub Group</label>
+                        <input asp-for="SubGrp" list="subGrpOptions" class="form-control" placeholder="Select or type Sub Group..." autocomplete="off" />
+                        <datalist id="subGrpOptions">
+                            @if (ViewData["SubGrpList"] is SelectList subGrps)
+                            {
+                                foreach (var item in subGrps)
+                                {
+                                    <option value="@item.Text"></option>
+                                }
+                            }
+                        </datalist>
+                        <span asp-validation-for="SubGrp" class="text-danger"></span>
+                    </div>                    <div class="col-md-3">
+                        <label asp-for="RefNo" class="form-label"></label>
+                        <input asp-for="RefNo" class="form-control" />
+                        <span asp-validation-for="RefNo" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="CliNam" class="form-label"></label>
+                        <input asp-for="CliNam" class="form-control" />
+                        <span asp-validation-for="CliNam" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="PanNo" class="form-label"></label>
+                        <input asp-for="PanNo" maxlength="10" class="form-control text-uppercase" placeholder="ABCDE1234F" />
+                        <span asp-validation-for="PanNo" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="BrokerCode" class="form-label"></label>
+                        <input asp-for="BrokerCode" class="form-control" />
+                        <span asp-validation-for="BrokerCode" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Contact & Address -->
+                <h5 class="text-secondary border-bottom pb-1 mb-3">2. Address &amp; Contact</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label asp-for="Address" class="form-label"></label>
+                        <input asp-for="Address" class="form-control" />
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+                <div class="mb-3">
+                    <label asp-for="City" class="form-label">City</label>
+                    <input asp-for="City" list="cityOptions" class="form-control" placeholder="Select or type City..." autocomplete="off" />
+                    <datalist id="cityOptions">
+                        @if (ViewData["CityList"] is SelectList cities)
+                        {
+                            foreach (var item in cities)
+                            {
+                                <option value="@item.Text"></option>
+                            }
+                        }
+                    </datalist>
+                    <span asp-validation-for="City" class="text-danger"></span>
+                </div>
+                <div class="col-md-3">
+                        <label asp-for="PinCod" class="form-label"></label>
+                        <input asp-for="PinCod" maxlength="6" class="form-control" />
+                        <span asp-validation-for="PinCod" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="MobNo" class="form-label"></label>
+                        <input asp-for="MobNo" maxlength="10" class="form-control" />
+                        <span asp-validation-for="MobNo" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-8">
+                        <label asp-for="EmailId" class="form-label"></label>
+                        <input asp-for="EmailId" type="email" class="form-control" />
+                        <span asp-validation-for="EmailId" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Demat & Bank Details -->
+                <h5 class="text-secondary border-bottom pb-1 mb-3">3. Demat &amp; Bank Details</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label asp-for="DematNo" class="form-label"></label>
+                        <input asp-for="DematNo" maxlength="16" class="form-control" placeholder="16-digit DP + Client ID" />
+                        <span asp-validation-for="DematNo" class="text-danger"></span>
+                    </div>
+                <div class="mb-3">
+                    <label asp-for="Bank" class="form-label">Bank</label>
+                    <input asp-for="Bank" list="bankOptions" class="form-control" placeholder="Select or type Bank..." autocomplete="off" />
+                    <datalist id="bankOptions">
+                        @if (ViewData["BankList"] is SelectList banks)
+                        {
+                            foreach (var item in banks)
+                            {
+                                <option value="@item.Text"></option>
+                            }
+                        }
+                    </datalist>
+                    <span asp-validation-for="Bank" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="BankBr" class="form-label">Bank Branch</label>
+                    <input asp-for="BankBr" list="bankBrOptions" class="form-control" placeholder="Select or type Bank Branch..." autocomplete="off" />
+                    <datalist id="bankBrOptions">
+                        @if (ViewData["BankBrList"] is SelectList bankBrs)
+                        {
+                            foreach (var item in bankBrs)
+                            {
+                                <option value="@item.Text"></option>
+                            }
+                        }
+                    </datalist>
+                    <span asp-validation-for="BankBr" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="BankLocation" class="form-label">Bank Location</label>
+                    <input asp-for="BankLocation" list="bankLocationOptions" class="form-control" placeholder="Select or type Bank Location..." autocomplete="off" />
+                    <datalist id="bankLocationOptions">
+                        @if (ViewData["BankLocationList"] is SelectList bankLocations)
+                        {
+                            foreach (var item in bankLocations)
+                            {
+                                <option value="@item.Text"></option>
+                            }
+                        }
+                    </datalist>
+                    <span asp-validation-for="BankLocation" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                        <label asp-for="BankAcNo" class="form-label"></label>
+                        <input asp-for="BankAcNo" class="form-control" />
+                        <span asp-validation-for="BankAcNo" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="UpiId" class="form-label"></label>
+                        <input asp-for="UpiId" class="form-control" placeholder="name@upi" />
+                        <span asp-validation-for="UpiId" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success px-4">Save Client</button>
+                    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+                </div>
+            @section Scripts {
+                @{
+                    await Html.RenderPartialAsync("_ValidationScriptsPartial");
+                }
+
+                <!-- Select2 CSS & JS (classic theme matches the exact look in your screenshot) -->
+                <link href="https://jsdelivr.net" rel="stylesheet" />
+                <script src="https://jsdelivr.net"></script>
+
+                <style>
+                                    /* Match Bootstrap form-select height and border with classic Select2 search box */
+                                    .select2-container--default .select2-selection--single {
+                                        height: 38px;
+                                        padding: 5px 8px;
+                                        border: 1px solid #ced4da;
+                                        border-radius: 0.375rem;
+                                    }
+
+                                        .select2-container--default .select2-selection--single .select2-selection__arrow {
+                                            height: 36px;
+                                        }
+
+                                    .select2-container--default .select2-search--dropdown .select2-search__field {
+                                        height: 36px;
+                                        padding: 6px 10px;
+                                        border: 1px solid #ced4da;
+                                    }
+                </style>
+
+                <script>
+                                    $(document).ready(function() {
+                                        // Initialize Select2 ONLY on MainGrp
+                                        $('#MainGrp').select2({
+                                            width: '100%',
+                                            placeholder: '-- SELECT --',
+                                            allowClear: true,
+                                            tags: true // Allows selecting an existing MainGrp or typing a new one
+                                        });
+
+                                        // Auto-focus the blank search textbox as soon as you click the down arrow
+                                        $(document).on('select2:open', function() {
+                                            document.querySelector('.select2-container--open .select2-search__field')?.focus();
+                                        });
+
+                                        // Focus MainGrp on page load
+                                        $('#MainGrp').select2('focus');
+
+                                        // Move focus to next field on Enter
+                                        const form = document.querySelector("form");
+                                        if (form) {
+                                            form.addEventListener("keydown", function(e) {
+                                                if (e.key === "Enter") {
+                                                    const target = e.target;
+                                                    if (target.classList.contains("select2-search__field") ||
+                                                        target.tagName === "BUTTON" ||
+                                                        target.type === "submit" ||
+                                                        target.tagName === "TEXTAREA") {
+                                                        return;
+                                                    }
+
+                                                    e.preventDefault();
+                                                    moveToNextField(target);
+                                                }
+                                            });
+
+                                            $('#MainGrp').on('select2:select', function() {
+                                                moveToNextField(this);
+                                            });
+                                        }
+
+                                        function moveToNextField(currentEl) {
+                                            const focusable = Array.from(
+                                                form.querySelectorAll("input:not([type='hidden']):not([disabled]):not(.select2-search__field), select:not([disabled]), button[type='submit']:not([disabled])")
+                                            ).filter(el => el.offsetParent !== null || el.id === 'MainGrp');
+
+                                            const idx = focusable.indexOf(currentEl);
+                                            if (idx > -1 && idx + 1 < focusable.length) {
+                                                const next = focusable[idx + 1];
+                                                next.focus();
+                                                if (next.select) next.select();
+                                            }
+                                        }
+                                    });
+                </script>
+            }
+            }
+        </form>
+        </div>
+    </div>
+</div>

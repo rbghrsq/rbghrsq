@@ -1,0 +1,37 @@
+﻿@model IpoFormPrinting.Models.Ipo
+
+@{
+    ViewData["Title"] = "IPO Details";
+}
+
+<h2>IPO Details</h2>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IpoNam)</dt>
+    <dd class="col-sm-9">@Model.IpoNam</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ScriptCode)</dt>
+    <dd class="col-sm-9">@Model.ScriptCode</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.MinQty)</dt>
+    <dd class="col-sm-9">@Model.MinQty</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.BidPrice)</dt>
+    <dd class="col-sm-9">@Model.BidPrice?.ToString("N2")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.BidAmt)</dt>
+    <dd class="col-sm-9">@Model.BidAmt?.ToString("N2")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.MaxLot)</dt>
+    <dd class="col-sm-9">@Model.MaxLot</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.BidStDate)</dt>
+    <dd class="col-sm-9">@Model.BidStDate?.ToString("dd-MM-yyyy")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.BidEndDate)</dt>
+    <dd class="col-sm-9">@Model.BidEndDate?.ToString("dd-MM-yyyy")</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

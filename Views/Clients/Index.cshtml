@@ -1,0 +1,181 @@
+﻿@model IEnumerable<IpoFormPrinting.Models.Client>
+
+@{
+    ViewData["Title"] = "Client Master";
+}
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Client Master</h2>
+        <div>
+            <button type="submit"
+                    form="columnFilterForm"
+                    formaction="@Url.Action("DeleteMultiple", "Clients")"
+                    formmethod="post"
+                    id="btnDeleteSelected"
+                    class="btn btn-danger me-2"
+                    disabled
+                    onclick="return confirm('Are you sure you want to delete the selected clients?');">
+                Delete Selected (<span id="selectedCount">0</span>)
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary me-2">Reset Filters</a>
+            <a asp-action="Create" class="btn btn-primary">+ Add New Client</a>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <form asp-action="Index" method="get" id="columnFilterForm">
+        @Html.AntiForgeryToken()
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th style="width: 40px;" class="text-center">
+                            <input type="checkbox" id="selectAll" class="form-check-input" title="Select All" />
+                        </th>
+                        <th class="d-none">ID</th>
+                        <th>Master Code</th>
+                        <th>Main Grp</th>
+                        <th>Sub Grp</th>
+                        <th>Client Name</th>
+                        <th>PAN No</th>
+                        <th>Demat No</th>
+                        <th>Mobile No</th>
+                        <th>City</th>
+                        <th>Bank &amp; A/C No</th>
+                        <th>UPI ID</th>
+                        <th style="width: 145px;">Actions</th>
+                    </tr>
+                    <tr class="table-secondary">
+                        <th></th>
+                        <th class="d-none"></th>
+                        <th>
+                            <input type="text" name="mstCod" value="@ViewData["MstCodFilter"]" class="form-control form-control-sm" placeholder="Search Code..." />
+                        </th>
+                        <th>
+                            <select name="mainGrp" asp-items="@(ViewData["MainGrpList"] as SelectList)" class="form-select form-select-sm" onchange="this.form.submit()">
+                                <option value="">All Main Grp</option>
+                            </select>
+                        </th>
+                        <th>
+                            <select name="subGrp" asp-items="@(ViewData["SubGrpList"] as SelectList)" class="form-select form-select-sm" onchange="this.form.submit()">
+                                <option value="">All Sub Grp</option>
+                            </select>
+                        </th>
+                        <th>
+                            <input type="text" name="cliNam" value="@ViewData["CliNamFilter"]" class="form-control form-control-sm" placeholder="Search Name..." />
+                        </th>
+                        <th>
+                            <input type="text" name="panNo" value="@ViewData["PanNoFilter"]" class="form-control form-control-sm" placeholder="Search PAN..." />
+                        </th>
+                        <th>
+                            <input type="text" name="dematNo" value="@ViewData["DematNoFilter"]" class="form-control form-control-sm" placeholder="Search Demat..." />
+                        </th>
+                        <th>
+                            <input type="text" name="mobNo" value="@ViewData["MobNoFilter"]" class="form-control form-control-sm" placeholder="Search Mobile..." />
+                        </th>
+                        <th>
+                            <input type="text" name="city" value="@ViewData["CityFilter"]" class="form-control form-control-sm" placeholder="Search City..." />
+                        </th>
+                        <th>
+                            <input type="text" name="bank" value="@ViewData["BankFilter"]" class="form-control form-control-sm" placeholder="Search Bank/AC..." />
+                        </th>
+                        <th>
+                            <input type="text" name="upiId" value="@ViewData["UpiIdFilter"]" class="form-control form-control-sm" placeholder="Search UPI..." />
+                        </th>
+                        <th class="text-nowrap">
+                            <button type="submit" class="btn btn-sm btn-primary">Filter</button>
+                            <a asp-action="Index" class="btn btn-sm btn-outline-dark">Clear</a>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="13" class="text-center text-muted py-3">No matching client records found.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center">
+                                    <input type="checkbox" name="selectedClients" value="@item.Id" class="form-check-input client-checkbox" />
+                                </td>
+                                <td class="d-none">
+                                    <input type="hidden" value="@item.Id" />
+                                    @item.Id
+                                </td>
+                                <td>@item.MstCod</td>
+                                <td>@item.MainGrp</td>
+                                <td>@item.SubGrp</td>
+                                <td class="fw-bold">@item.CliNam</td>
+                                <td>@item.PanNo</td>
+                                <td>@item.DematNo</td>
+                                <td>@item.MobNo</td>
+                                <td>@item.City</td>
+                                <td>@item.Bank (@item.BankAcNo)</td>
+                                <td>@item.UpiId</td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                                    <button type="submit"
+                                            formaction="@Url.Action("Delete", new { id = item.Id })"
+                                            formmethod="post"
+                                            class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Delete this client?');">
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        const selectAllCb = document.getElementById('selectAll');
+        const rowCheckboxes = document.querySelectorAll('.client-checkbox');
+        const btnDeleteSelected = document.getElementById('btnDeleteSelected');
+        const selectedCountSpan = document.getElementById('selectedCount');
+
+        function updateDeleteButtonState() {
+            const checkedCount = document.querySelectorAll('.client-checkbox:checked').length;
+            selectedCountSpan.textContent = checkedCount;
+            btnDeleteSelected.disabled = checkedCount === 0;
+        }
+
+        selectAllCb?.addEventListener('change', function() {
+            rowCheckboxes.forEach(cb => cb.checked = this.checked);
+            updateDeleteButtonState();
+        });
+
+        rowCheckboxes.forEach(cb => {
+            cb.addEventListener('change', function() {
+                selectAllCb.checked = rowCheckboxes.length > 0 &&
+                    document.querySelectorAll('.client-checkbox:checked').length === rowCheckboxes.length;
+                updateDeleteButtonState();
+            });
+        });
+    </script>
+}
